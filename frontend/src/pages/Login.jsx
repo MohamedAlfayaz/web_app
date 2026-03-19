@@ -2,10 +2,12 @@ import { useState, useContext } from "react";
 import API from "../api/api";
 import { AuthContext } from "../context/AuthContext";
 import { Link, useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const { login } = useContext(AuthContext);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -43,17 +45,26 @@ export default function Login() {
           </div>
 
           {/* Password */}
-          <div>
+          <div className="relative">
             <label className="block text-sm mb-1 text-gray-600">Password</label>
             <input
-              type="password"
-              placeholder="Enter your password"
-              className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
-              onChange={(e) =>
-                setForm({ ...form, password: e.target.value })
-              }
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter strong password"
+              className="w-full border px-4 py-2 pr-10 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+              onChange={(e) => {
+                const value = e.target.value;
+                setForm({ ...form, password: value });
+              }}
               required
             />
+
+            {/* Eye Icon */}
+            <span
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-9 cursor-pointer text-gray-500"
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </span>
           </div>
 
           {/* Button */}

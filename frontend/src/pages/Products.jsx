@@ -72,23 +72,23 @@ export default function Products() {
           products.map((p) => (
             <div
               key={p.id}
-              className="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden"
+              className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition overflow-hidden"
             >
               {/* Image */}
-              <div className="relative h-48 bg-gray-100 overflow-hidden">
+              <div className="relative h-50 overflow-hidden">
                 <img
                   src={getImageUrl(p.image)}
                   alt={p.title}
-                  className="h-full w-full object-cover transition duration-300 hover:scale-105"
+                  className="object-cover transition duration-300 hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
                     e.target.src = "https://via.placeholder.com/300?text=Image+Error";
                   }}
                 />
 
-                <div className="absolute bottom-0 bg-gradient-to-t from-black/60 to-transparent w-full p-2">
+                {/* <div className="absolute bottom-0 bg-gradient-to-t from-black/60 to-transparent w-full p-2">
                   <p className="text-white text-sm">{p.title}</p>
-                </div>
+                </div> */}
               </div>
 
               {/* Content */}

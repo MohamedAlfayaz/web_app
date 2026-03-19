@@ -1,11 +1,13 @@
 import { useState } from "react";
 import API from "../api/api";
 import { useNavigate } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function Register() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [strength, setStrength] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   const getPasswordStrength = (password) => {
@@ -37,25 +39,25 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
 
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
+      <div className="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
 
         {/* Title */}
-        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
-          Create an Account
+        <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
+          Create Account 🚀
         </h2>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
 
           {/* Name */}
           <div>
             <label className="block text-sm mb-1 text-gray-600">Name</label>
             <input
               type="text"
-              placeholder="Enter your name"
-              className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              placeholder="John Doe"
+              className="w-full border px-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               onChange={(e) =>
                 setForm({ ...form, name: e.target.value })
               }
@@ -68,8 +70,8 @@ export default function Register() {
             <label className="block text-sm mb-1 text-gray-600">Email</label>
             <input
               type="email"
-              placeholder="Enter your email"
-              className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              placeholder="example@mail.com"
+              className="w-full border px-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               onChange={(e) =>
                 setForm({ ...form, email: e.target.value })
               }
@@ -78,28 +80,39 @@ export default function Register() {
           </div>
 
           {/* Password */}
-          <div>
+          <div className="relative">
             <label className="block text-sm mb-1 text-gray-600">Password</label>
             <input
-              type="password"
-              placeholder="Enter your password"
-              className="w-full border px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter strong password"
+              className="w-full border px-4 py-2 pr-10 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
               onChange={(e) => {
-                const value = e.target.value
-                setForm({ ...form, password: value })
-                setStrength(getPasswordStrength(value))
+                const value = e.target.value;
+                setForm({ ...form, password: value });
+                setStrength(getPasswordStrength(value));
               }}
               required
             />
+
+            {/* Eye Icon */}
+            <span
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-9 cursor-pointer text-gray-500"
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </span>
           </div>
+
+          {/* Strength */}
           {form.password && (
             <p
-              className={`text-sm mt-1 ${strength === "Weak"
+              className={`text-sm ${
+                strength === "Weak"
                   ? "text-red-500"
                   : strength === "Medium"
-                    ? "text-yellow-500"
-                    : "text-green-500"
-                }`}
+                  ? "text-yellow-500"
+                  : "text-green-500"
+              }`}
             >
               Password Strength: {strength}
             </p>
@@ -109,7 +122,7 @@ export default function Register() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg transition duration-200 disabled:opacity-50"
+            className="w-full bg-green-500 hover:bg-green-600 text-white py-2.5 rounded-xl font-semibold transition duration-200 disabled:opacity-50"
           >
             {loading ? "Registering..." : "Register"}
           </button>
@@ -117,11 +130,11 @@ export default function Register() {
         </form>
 
         {/* Footer */}
-        <p className="text-sm text-center text-gray-500 mt-4">
+        <p className="text-sm text-center text-gray-500 mt-5">
           Already have an account?{" "}
           <span
             onClick={() => navigate("/login")}
-            className="text-blue-500 cursor-pointer"
+            className="text-blue-500 cursor-pointer font-medium"
           >
             Login
           </span>
